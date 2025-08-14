@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Burgers & Co</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-white py-3">
+        <div class="container">
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="#">
+                <img src="/images/logo.png" alt="burger icon" class="ms-2" width="65">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a href="/index.html" class="nav-link">home</a></li>
+                    <li class="nav-item"><a href="/menu.html" class="nav-link">menu</a></li>
+                    <li class="nav-item"><a href="/contact.html" class="nav-link">contact us</a></li>
+                </ul>
+                <a href="/reserve.html" class="btn btn-dark rounded-pill px-4">reserve a table</a>
+            </div>
+        </div>
+    </nav>
+    <hr />
+ 
+    <section class="hero">
+    <img src="/images/compName.png" class="hero-text" />
+    <img src="/images/bannerimg.png" class="hero-bg" />
+</section>
+
+
+    <section class="py-5 text-center container">
+        <h2 class="section-title">our story</h2>
+        <p class="text-muted body-text">
+            At Brugers & Co., we believe a burger is more than just food — it’s an experience. Born from a late-night conversation between friends who were tired of boring, cookie-cutter fast food, our mission was simple: create a place where every bite feels handcrafted and every moment feels special. We source fresh, local ingredients, grind our own patties, and pair them with unique flavors that celebrate both classic comfort and bold innovation. From our open kitchen to our cozy, music-filled dining space, Brugers & Co. is where great taste meets great company.
+
+
+        </p>
+    </section>
+
+     <hr>
+   <img src="/images/feature.png" alt="feature-banner" style="width: 100%;">
+    <hr>
+
+
+    <section class="text-center py-5">
+        <h2 class="section-title">our bestsellers</h2>
+        <div class="container mt-4">
+      <div id="movieCarousel" class="carousel slide" data-bs-ride="carousel">
+        
+        <div class="carousel-inner">
+
+          <div class="carousel-item active">
+            <div class="row gx-2">
+              <div class="col">
+                <div class="card">
+                  <img src="/images/burger-1.png" class="card-img-top" alt="Movie 1">
+                  <div class="card-body p-2">
+                    <h6 class="card-title mb-1">The Classic Co.</h6>
+                    <p class="bestDesc">A juicy beef patty, cheddar cheese, crisp lettuce, tomato, onion, and our signature Co. sauce — timeless and perfect every time.</p>
+                    <div class="burg-details">
+                        <p>₹340</p>
+                        <p>🟥</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col">
+                <div class="card">
+                  <img src="/images/burger-2.png" class="card-img-top" alt="Movie 1">
+                  <div class="card-body p-2">
+                    <h6 class="card-title mb-1">Smokey Mountain</h6>
+                    <p class="bestDesc">Hickory-smoked meat, crispy bacon, melted gouda, caramelized onions, and BBQ glaze for that campfire-in-a-bun feel.</p>
+                    <div class="burg-details">
+                        <p>₹340</p>
+                        <p>🟥</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col">
+                <div class="card">
+                  <img src="/images/burger-6.png" class="card-img-top" alt="Movie 1">
+                  <div class="card-body p-2">
+                    <h6 class="card-title mb-1">The Fiery Co.</h6>
+                    <p class="bestDesc">Spicy grilled chicken, jalapeños, pepper jack cheese, chipotle mayo, and crunchy lettuce for a bold kick.</p>
+                    <div class="burg-details">
+                        <p>₹340</p>
+                        <p>🟥</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+            </div>
+          </div>
+
+          <div class="carousel-item">
+            <div class="row gx-2">
+              <div class="col">
+                <div class="card">
+                  <img src="/images/burger-3.png" class="card-img-top" alt="Movie 1">
+                  <div class="card-body p-2">
+                    <h6 class="card-title mb-1">Truffle Shuffle</h6>
+                    <p class="bestDesc">Angus patty, sautéed mushrooms, Swiss cheese, truffle aioli, and baby spinach — rich, earthy, unforgettable.</p>
+                    <div class="burg-details">
+                        <p>₹340</p>
+                        <p>🟩</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col">
+                <div class="card">
+                  <img src="/images/burger-4.png" class="card-img-top" alt="Movie 1">
+                  <div class="card-body p-2">
+                    <h6 class="card-title mb-1">Veggie Supreme</h6>
+                    <p class="bestDesc">A grilled chickpea and spinach patty, avocado slices, vegan cheese, lettuce, and herb mayo — plant-based, flavor-packed.</p>
+                    <div class="burg-details">
+                        <p>₹340</p>
+                        <p>🟩</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col">
+                <div class="card">
+                  <img src="/images/burger-5.png" class="card-img-top" alt="Movie 1">
+                  <div class="card-body p-2">
+                    <h6 class="card-title mb-1">The Brunch Burger</h6>
+                    <p class="bestDesc">Beef patty topped with a sunny-side-up egg, crispy bacon, cheddar, and maple aioli — breakfast, lunch, and dinner in one bite.</p>
+                    <div class="burg-details">
+                        <p>₹340</p>
+                        <p>🟥</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button class="carousel-control-prev" type="button" data-bs-target="#movieCarousel" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon bg-dark rounded-circle" aria-hidden="true"></span>
+          <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#movieCarousel" data-bs-slide="next">
+          <span class="carousel-control-next-icon bg-dark rounded-circle" aria-hidden="true"></span>
+          <span class="visually-hidden">Next</span>
+        </button>
+      </div>
+    </div>
+
+        <a href="/menu.html" class="btn btn-outline-dark mt-4">view entire menu</a>
+    </section>
+    <hr />
+     
+    <section>
+        <h2 class="section-title text-center mb-5" style="margin-top: 80px;">our services</h2>
+        <div style="background-color: antiquewhite;">
+            <div class="container" >
+            <div class="services-grid">
+    
+                <div class="service-card card-1" data-service="dining">
+                    <img class="desciptionImg" src="/images/decp-img-1.png" />
+                    <div class="service-title dark-text">
+                        Premium Dining<br>Experience
+                    </div>
+                </div>
+
+ 
+                <div class="service-card card-2" data-service="interior">
+                    <img src="/images/service-img-1.png" style="width: 100%;"/>
+                </div>
+
+                <div class="service-card card-3" data-service="parties">
+                    <div class="service-icon">
+                        <img class="desciptionImg" src="/images/decp-img-2.png" />
+                    </div>
+                    <div class="service-title white-text">
+                        Host Private<br>Parties & Events
+                    </div>
+                </div>
+
+     
+                <div class="service-card card-4" data-service="concerts">
+                    <img src="/images/service-img-2.png" style="width: 100%;"/>
+                </div>
+
+
+                <div class="service-card card-5" data-service="entertainment">
+                    <img class="desciptionImg" src="/images/decp-img-3.png" />
+                    <div class="service-title dark-text">
+                        Live<br>Entertainment<br>Nights
+                    </div>
+                </div>
+
+
+                <div class="service-card card-6" data-service="special">
+                    <img src="/images/Rectangle 12.png" style="width: 100%;"/>
+                </div>
+            </div>
+        </div>
+        </div>
+        <hr />
+    </section>
+
+    <section id="testimonials">
+        <div class="container text-center mb-5">
+            <h2 class="section-title" style="margin-top: 80px;">What Our Customers Say</h2>
+        </div>
+        <div class="container">
+            <div class="row g-4">
+
+            <div class="col-md-4">
+                <div class="shadow-sm h-100 text-center p-4 test">
+                <img src="/images/sara-img.png" alt="Customer" class="rounded-circle mx-auto mb-3" width="80" height="80">
+                <p class="mb-3">"This burger didn’t just feed me—it gave me a spiritual awakening. Perfectly toasted brioche bun, juicy patty that dripped just enough to be messy-but-worth-it, and a tangy sauce that I’m convinced contains some kind of magic. If this burger were a person, I’d marry it."</p>
+                <h6 class="fw-bold">- Sara Saju</h6>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="shadow-sm h-100 text-center p-4 test">
+                <img src="/images/anusha-img.png" alt="Customer" class="rounded-circle mx-auto mb-3" width="80" height="80">
+                <p class="mb-3">"Solid burger overall—patty was seasoned well, cheese melted perfectly, and the caramelized onions were a nice touch. However, the bottom bun surrendered halfway through, leaving me in a battle with gravity and sauce. Still worth ordering, but maybe serve with a sturdier bun"</p>
+                <h6 class="fw-bold">- Anusha Nair</h6>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="shadow-sm h-100 text-center p-4 test">
+                <img src="/images/tanya-img.png" alt="Customer" class="rounded-circle mx-auto mb-3" width="80" height="80">
+                <p class="mb-3">"Took one bite and my arteries called their lawyer. The burger was massive—so big, I felt like I was trying to eat a small planet. Flavor was good though, and I’d probably order it again… after writing my will."</p>
+                <h6 class="fw-bold">- Tanya Justin</h6>
+                </div>
+            </div>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+    <div class="container">
+        <div class="row text-md-start text-center">
+
+            <div class="col-md-4 mb-4">
+                <h5>Address</h5>
+                <p>123 Self Financing Society, Yalahanha <br /> Bangalore, Karnataka</p>
+                <div class="social-icons">
+                    <a href="#" data-bs-toggle="tooltip" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" data-bs-toggle="tooltip" title="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" data-bs-toggle="tooltip" title="YouTube"><i class="fab fa-youtube"></i></a>
+                    <a href="#" data-bs-toggle="tooltip" title="Instagram"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <h5>Contact</h5>
+                <p>P: 000 000 000<br>
+                   +91 000 000 000</p>
+                <p>E: <a href="mailto:oruzem@mails.com">oruzem@mails.com</a><br>
+                   <a href="mailto:example@mail.com">example@mail.com</a></p>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <h5>Book a table!</h5>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris sit amet cursus orci.</p>
+                <a href="/reserve.html" class="btn btn-reserve">Reservation</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between align-items-center">
+            <p class="mb-0">Copyright © 2024 ASK Project</p>
+            <a href="#" class="text-decoration-none">www.DownloadNewThemes.com</a>
+            <div>
+                <a href="#" class="me-3">Privacy Policy</a>
+                <a href="#">Terms & Services</a>
+            </div>
+        </div>
+    </div>
+</footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="/index.js" charset="utf-8"></script>
+</body>
+</html>

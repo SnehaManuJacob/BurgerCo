@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Page</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+    body {
+        background-color: #fafafa;
+    }
+    .product-card {
+        background: white;
+        border: 1px solid #eaeaea;
+        padding: 15px;
+        text-align: center;
+        transition: transform 0.2s;
+    }
+    .product-card img {
+        max-width: 100%;
+        height: auto;
+    }
+    .product-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    }
+    .product-name {
+        font-weight: 500;
+        margin-top: 10px;
+        font-size: 0.95rem;
+    }
+    .filter-btns .btn {
+        border-radius: 50px;
+        margin: 0 5px;
+    }
+    .flex-container{
+        display: flex;
+        justify-content: space-between;
+    }
+</style>
+</head>
+<body>
+
+
+<nav class="navbar navbar-expand-lg navbar-light bg-white py-3">
+        <div class="container">
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="#">
+                <img src="/images/logo.png" alt="burger icon" class="ms-2" width="65">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a href="/index.html" class="nav-link">home</a></li>
+                    <li class="nav-item"><a href="/menu.html" class="nav-link">menu</a></li>
+                    <li class="nav-item"><a href="/contact.html" class="nav-link">contact us</a></li>
+                </ul>
+                <a href="/reserve.html" class="btn btn-dark rounded-pill px-4">reserve a table</a>
+            </div>
+        </div>
+    </nav>
+
+    <center>
+    <h2 class="section-title" style="margin-top: 50px;">our menu</h2>
+    </center>
+
+<div class="container my-4">
+  <div class="filter-btns text-center">
+    <button class="btn btn-outline-dark active" onclick="filterProducts('all')">All</button>
+    <button class="btn btn-outline-dark" onclick="filterProducts('anti')">Anti-Burgers</button>
+    <button class="btn btn-outline-dark" onclick="filterProducts('burger')">Burgers</button>
+    <button class="btn btn-outline-dark" onclick="filterProducts('dessert')">Dessert</button>
+    <button class="btn btn-outline-dark" onclick="filterProducts('drink')">Drinks</button>
+  </div>
+</div>
+
+
+<div class="container">
+  <div class="row g-2" id="product-list">
+
+    <div class="col-lg-3 col-md-4 col-6 product-item anti">
+      <div class="product-card">
+        <img src="/images/app-1.png" alt="Berry Delight">
+        <div class="flex-container">
+            <p class="product-name">Wings🟥</p>
+            <p class="product-name">₹100</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-3 col-md-4 col-6 product-item anti">
+      <div class="product-card">
+        <img src="/images/app-2.png" alt="Berry Delight">
+        <div class="flex-container">
+            <p class="product-name">Fried Chicken🟥</p>
+            <p class="product-name">₹100</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-3 col-md-4 col-6 product-item anti">
+      <div class="product-card">
+        <img src="/images/app-3.png" alt="Berry Delight">
+        <div class="flex-container">
+            <p class="product-name">Bruchetta🟥</p>
+            <p class="product-name">₹100</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-3 col-md-4 col-6 product-item anti">
+      <div class="product-card">
+        <img src="/images/app-4.png" alt="Berry Delight">
+        <div class="flex-container">
+            <p class="product-name">Garlic Knots🟥</p>
+            <p class="product-name">₹100</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-3 col-md-4 col-6 product-item burger">
+      <div class="product-card">
+        <img src="/images/burgMenu-1.png" alt="Berry Delight">
+        <div class="flex-container">
+            <p class="product-name">Burger Name🟥</p>
+            <p class="product-name">₹340</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-3 col-md-4 col-6 product-item burger">
+      <div class="product-card">
+        <img src="/images/burgMenu-2.png" alt="Berry Delight">
+        <div class="flex-container">
+            <p class="product-name">Burger Name🟥</p>
+            <p class="product-name">₹340</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-3 col-md-4 col-6 product-item burger">
+      <div class="product-card">
+        <img src="/images/burgMenu-3.png" alt="Berry Delight">
+        <div class="flex-container">
+            <p class="product-name">Burger Name🟥</p>
+            <p class="product-name">₹340</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-3 col-md-4 col-6 product-item burger">
+      <div class="product-card">
+        <img src="/images/burgMenu-4.png" alt="Berry Delight">
+        <div class="flex-container">
+            <p class="product-name">Burger Name🟥</p>
+            <p class="product-name">₹340</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-3 col-md-4 col-6 product-item burger">
+      <div class="product-card">
+        <img src="/images/burgMenu-5.png" alt="Berry Delight">
+        <div class="flex-container">
+            <p class="product-name">Burger Name🟥</p>
+            <p class="product-name">₹340</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-3 col-md-4 col-6 product-item burger">
+      <div class="product-card">
+        <img src="/images/burgMenu-6.png" alt="Berry Delight">
+        <div class="flex-container">
+            <p class="product-name">Burger Name🟥</p>
+            <p class="product-name">₹340</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-3 col-md-4 col-6 product-item dessert">
+      <div class="product-card">
+        <img src="/images/dessert-1.png" alt="Berry Delight">
+        <div class="flex-container">
+            <p class="product-name">Raspberry Cake🟥</p>
+            <p class="product-name">₹340</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-3 col-md-4 col-6 product-item dessert">
+      <div class="product-card">
+        <img src="/images/dessert-2.png" alt="Berry Delight">
+        <div class="flex-container">
+            <p class="product-name">Pink Donut🟥</p>
+            <p class="product-name">₹340</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-3 col-md-4 col-6 product-item dessert">
+      <div class="product-card">
+        <img src="/images/dessert-3.png" alt="Berry Delight">
+        <div class="flex-container">
+            <p class="product-name">Lime Cake🟥</p>
+            <p class="product-name">₹340</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-3 col-md-4 col-6 product-item dessert">
+      <div class="product-card">
+        <img src="/images/dessert-4.png" alt="Berry Delight">
+        <div class="flex-container">
+            <p class="product-name">Berry Cheesecake🟥</p>
+            <p class="product-name">₹340</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-3 col-md-4 col-6 product-item drink">
+      <div class="product-card">
+        <img src="/images/drink-1.png" alt="Berry Delight">
+        <div class="flex-container">
+            <p class="product-name">Strawberry Milkshake</p>
+            <p class="product-name">₹140</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-3 col-md-4 col-6 product-item drink">
+      <div class="product-card">
+        <img src="/images/drink-2.png" alt="Berry Delight">
+        <div class="flex-container">
+            <p class="product-name">Lemonade</p>
+            <p class="product-name">₹140</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-3 col-md-4 col-6 product-item drink">
+      <div class="product-card">
+        <img src="/images/drink-3.png" alt="Berry Delight">
+        <div class="flex-container">
+            <p class="product-name">Coke</p>
+            <p class="product-name">₹140</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-3 col-md-4 col-6 product-item drink">
+      <div class="product-card">
+        <img src="/images/drink-4.png" alt="Berry Delight">
+        <div class="flex-container">
+            <p class="product-name">Beer</p>
+            <p class="product-name">₹140</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+<footer>
+    <div class="container">
+        <div class="row text-md-start text-center">
+
+            <div class="col-md-4 mb-4">
+                <h5>Address</h5>
+                <p>123 Self Financing Society, Yalahanha <br /> Bangalore, Karnataka</p>
+                <div class="social-icons">
+                    <a href="#" data-bs-toggle="tooltip" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" data-bs-toggle="tooltip" title="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" data-bs-toggle="tooltip" title="YouTube"><i class="fab fa-youtube"></i></a>
+                    <a href="#" data-bs-toggle="tooltip" title="Instagram"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <h5>Contact</h5>
+                <p>P: 000 000 000<br>
+                   +91 000 000 000</p>
+                <p>E: <a href="mailto:oruzem@mails.com">oruzem@mails.com</a><br>
+                   <a href="mailto:example@mail.com">example@mail.com</a></p>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <h5>Book a table!</h5>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris sit amet cursus orci.</p>
+                <a href="/reserve.html" class="btn btn-reserve">Reservation</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between align-items-center">
+            <p class="mb-0">Copyright © 2024 ASK Project</p>
+            <a href="#" class="text-decoration-none">www.DownloadNewThemes.com</a>
+            <div>
+                <a href="#" class="me-3">Privacy Policy</a>
+                <a href="#">Terms & Services</a>
+            </div>
+        </div>
+    </div>
+</footer>
+<script>
+function filterProducts(category) {
+    let products = document.querySelectorAll(".product-item");
+    products.forEach(product => {
+        if (category === "all" || product.classList.contains(category)) {
+            product.style.display = "block";
+        } else {
+            product.style.display = "none";
+        }
+    });
+
+    document.querySelectorAll(".filter-btns .btn").forEach(btn => btn.classList.remove("active"));
+    event.target.classList.add("active");
+}
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

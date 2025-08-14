@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Reservation - BURGERS&CO</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            padding-top: 80px;
+        }
+
+        .navbar {
+            background-color: white !important;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 1rem 0;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .navbar-brand {
+            font-weight: 900;
+            font-size: 1.5rem;
+            color: #2c3e50 !important;
+        }
+
+        .nav-link {
+            color: #2c3e50 !important;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: #ff6b9d !important;
+        }
+
+        .main-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            min-height: calc(100vh - 80px);
+        }
+
+        .reservation-container {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            max-width: 1000px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            min-height: 600px;
+            border-style: solid;
+            margin-top: 80px;
+        }
+
+        .promo-section {
+            background: linear-gradient(135deg, #2c3e50 0%, #1a252f 100%);
+            color: white;
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .promo-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -30%;
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 107, 157, 0.1);
+            border-radius: 50%;
+        }
+
+        .promo-section::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -20%;
+            width: 150px;
+            height: 150px;
+            background: rgba(255, 217, 61, 0.1);
+            border-radius: 50%;
+        }
+
+        .weekend-offer {
+            background: rgba(255, 107, 157, 0.1);
+            border: 1px solid rgba(255, 107, 157, 0.3);
+            border-radius: 10px;
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            width: fit-content;
+            color: #ff6b9d;
+        }
+
+        .discount {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #ff6b9d, #ffd93d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .offer-text {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            opacity: 0.9;
+        }
+
+        .promo-code {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px dashed rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            padding: 1rem;
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .promo-code-text {
+            font-size: 1.5rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            color: #ffd93d;
+        }
+
+        .burger-image {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            width: 120px;
+            height: 120px;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="%23ff6b9d" opacity="0.2"/><circle cx="50" cy="50" r="30" fill="%23ffd93d" opacity="0.3"/></svg>') center/contain no-repeat;
+            opacity: 0.3;
+        }
+
+        .form-section {
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-white py-3">
+        <div class="container">
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="#">
+                <img src="/images/logo.png" alt="burger icon" class="ms-2" width="65">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a href="/index.html" class="nav-link">home</a></li>
+                    <li class="nav-item"><a href="/menu.html" class="nav-link">menu</a></li>
+                    <li class="nav-item"><a href="/contact.html" class="nav-link">contact us</a></li>
+                </ul>
+                <a href="/reserve.html" class="btn btn-dark rounded-pill px-4">reserve a table</a>
+            </div>
+        </div>
+    </nav>
+    <div class="reservation-container container">
+
+        <button class="close-btn" onclick="window.close()">
+            <i class="fas fa-times"></i>
+        </button>
+
+
+        <div class="promo-section">
+            <div class="weekend-offer">WEEKEND OFFER</div>
+            <div class="discount">30% OFF</div>
+            <div class="offer-text">online reservation only</div>
+            
+            <div class="promo-code">
+                <div style="font-size: 0.9rem; margin-bottom: 0.5rem;">Use Code</div>
+                <div class="promo-code-text">BURGER30</div>
+            </div>
+            
+            <div class="burger-image"></div>
+        </div>
+
+   
+        <div class="form-section">
+            <h2 class="form-title">Online Reservation</h2>
+            <p class="form-subtitle">Booking request +91 000 000 000 or fill out the order form</p>
+
+            <form id="reservationForm">
+                <div class="row">
+                    <div class="col-md-6">
+                        <label for="name" class="form-label">Your Name</label>
+                        <input type="text" class="form-control" id="name">
+                    </div>
+                    <div class="col-md-6">
+                        <label for="phone" class="form-label">Phone Number</label>
+                        <input type="tel" class="form-control" id="phone">
+                    </div>
+                </div>
+
+                <div class="row" style="margin-top: 20px;">
+                    <div class="col-md-4">
+                        <label for="persons" class="form-label">Persons</label>
+                        <select class="form-control" id="persons">
+                            <option value="">1 Person</option>
+                            <option value="1">1 Person</option>
+                            <option value="2">2 Persons</option>
+                            <option value="3">3 Persons</option>
+                            <option value="4">4 Persons</option>
+                            <option value="5">5 Persons</option>
+                            <option value="6">6+ Persons</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="date" class="form-label">Date</label>
+                        <input type="date" class="form-control" id="date">
+                    </div>
+                    <div class="col-md-4">
+                        <label for="time" class="form-label">Time</label>
+                        <select class="form-control" id="time">
+                            <option value="">07:00 pm</option>
+                            <option value="12:00">12:00 PM</option>
+                            <option value="12:30">12:30 PM</option>
+                            <option value="13:00">01:00 PM</option>
+                            <option value="13:30">01:30 PM</option>
+                            <option value="14:00">02:00 PM</option>
+                            <option value="18:00">06:00 PM</option>
+                            <option value="18:30">06:30 PM</option>
+                            <option value="19:00">07:00 PM</option>
+                            <option value="19:30">07:30 PM</option>
+                            <option value="20:00">08:00 PM</option>
+                            <option value="20:30">08:30 PM</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="mb-3"  style="margin-top: 20px;">
+                    <label for="message" class="form-label">Message</label>
+                    <textarea class="form-control" id="message" rows="3" placeholder="Special requests or dietary requirements..."></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-reserve w-100">
+                    <i class="fas fa-calendar-check me-2"></i>Book a Table
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+    <div class="container">
+        <div class="row text-md-start text-center">
+
+            <div class="col-md-4 mb-4">
+                <h5>Address</h5>
+                <p>123 Self Financing Society, Yalahanha <br /> Bangalore, Karnataka</p>
+                <div class="social-icons">
+                    <a href="#" data-bs-toggle="tooltip" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" data-bs-toggle="tooltip" title="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" data-bs-toggle="tooltip" title="YouTube"><i class="fab fa-youtube"></i></a>
+                    <a href="#" data-bs-toggle="tooltip" title="Instagram"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <h5>Contact</h5>
+                <p>P: 000 000 000<br>
+                   +91 000 000 000</p>
+                <p>E: <a href="mailto:oruzem@mails.com">oruzem@mails.com</a><br>
+                   <a href="mailto:example@mail.com">example@mail.com</a></p>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <h5>Book a table!</h5>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris sit amet cursus orci.</p>
+                <a href="#" class="btn btn-reserve">Reservation</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between align-items-center">
+            <p class="mb-0">Copyright © 2024 ASK Project</p>
+            <a href="#" class="text-decoration-none">www.DownloadNewThemes.com</a>
+            <div>
+                <a href="#" class="me-3">Privacy Policy</a>
+                <a href="#">Terms & Services</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.0/jquery.min.js"></script>
+</body>
+</html>
